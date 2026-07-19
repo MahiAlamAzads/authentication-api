@@ -7,6 +7,7 @@ const router: Router = Router();
 router.get("/me", async (req: Request, res: Response) => {
   try {
     // 1. Get user ID from the request object (attached by auth middleware)
+    
     // 2. Fetch user data from database (excluding password hash)
     // 3. Return user object
   } catch (error) {

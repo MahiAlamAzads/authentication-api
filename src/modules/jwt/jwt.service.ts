@@ -13,6 +13,16 @@ export class JwtService {
   }
 
   public generateToken(payload: UserPayload): string {
-    return jwt.sign(payload, this.secretKey,{expiresIn: this.expiresIn as SignOptions['expiresIn']});
+    return jwt.sign(payload, this.secretKey, {
+      expiresIn: this.expiresIn as SignOptions["expiresIn"],
+    });
+  }
+
+  public verifyToken(token: string): UserPayload {
+    const decoded = jwt.verify(token, this.secretKey, {
+      algorithms: ["HS256"],
+    });
+    console.log(decoded);
+    return decoded as UserPayload;
   }
 }

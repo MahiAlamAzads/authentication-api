@@ -2,7 +2,7 @@ import { Request } from "express";
 import { JwtPayload } from "jsonwebtoken";
 
 export interface UserPayload extends JwtPayload {
-  id: string;
+  userId: string;
   email: string;
   number?: string;
   role: string;

@@ -1,5 +1,9 @@
 import express, { Router } from "express";
 import type { Request, Response } from "express";
+import { registerSchema } from "./auth.validation.js";
+import { prisma } from "../../lib/prisma.js";
+import bcrypt from "bcrypt";
+import { jwtService } from "../jwt/jwt.service.js";
 
 const router: Router = Router();
 
@@ -7,7 +11,6 @@ const router: Router = Router();
 router.get("/me", async (req: Request, res: Response) => {
   try {
     // 1. Get user ID from the request object (attached by auth middleware)
-    
     // 2. Fetch user data from database (excluding password hash)
     // 3. Return user object
   } catch (error) {
@@ -18,14 +21,39 @@ router.get("/me", async (req: Request, res: Response) => {
 // POST /register - Create a new user account
 router.post("/register", async (req: Request, res: Response) => {
   try {
-    // 1. Validate req.body (email, password, name)
+    // 1. Validate req.body (email, password, phone, name)
+    const { email, password, phone, name } = registerSchema.parse(req.body);
+
     // 2. Check if user already exists in database
+    const existingUser = await prisma.user.findUnique({
+      where: { email: email },
+    });
+    if (existingUser) {
+      return res.status(400).json({ message: "User already exists" });
+    }
+
     // 3. Hash the password (using bcrypt)
+    const hashedPassword = await bcrypt.hash(password, 10);
     // 4. Save new user to database
+    const newUser = await prisma.user.create({
+      data: {
+        email,
+        password: hashedPassword,
+        phone,
+        name,
+      },
+    });
     // 5. Generate JWT token
+    const token = jwtService.generateToken({
+      userId: newUser.id,
+      email: newUser.email,
+      number: newUser.phone ? newUser.phone : undefined,
+      role: newUser.role,
+    });
     // 6. Return token and user data
+    res.status(201).json({ token });
   } catch (error) {
-    res.status(500).json({ message: "Registration failed" });
+    return res.status(500).json({ message: "Registration failed" });
   }
 });
 

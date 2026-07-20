@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 import type { SignOptions } from "jsonwebtoken";
 import type { UserPayload } from "../../types/express.js";
 
-export class JwtService {
+class JwtService {
   private readonly secretKey: string;
   private readonly expiresIn: string;
 
@@ -26,3 +26,7 @@ export class JwtService {
     return decoded as UserPayload;
   }
 }
+
+const jwtService = new JwtService();
+
+export { jwtService };

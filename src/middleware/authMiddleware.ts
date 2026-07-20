@@ -5,5 +5,5 @@ export default async function authMiddleware(
   req: Request,
   next: NextFunction,
 ) {
-    
+  
 }

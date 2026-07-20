@@ -1,0 +1,18 @@
+import jwt from "jsonwebtoken";
+import type { SignOptions } from "jsonwebtoken";
+import type { UserPayload } from "../../types/express.js";
+
+export class JwtService {
+  private readonly secretKey: string;
+  private readonly expiresIn: string;
+
+  constructor() {
+    this.secretKey =
+      process.env.JWT_SECRET || "FGSkjdhjd493hjdHFJDSJKFDKSFKnjnJDRUIFNCF45";
+    this.expiresIn = process.env.JWT_EXPIRES_IN || "1d";
+  }
+
+  public generateToken(payload: UserPayload): string {
+    return jwt.sign(payload, this.secretKey,{expiresIn: this.expiresIn as SignOptions['expiresIn']});
+  }
+}

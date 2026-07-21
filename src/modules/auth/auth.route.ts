@@ -23,7 +23,7 @@ router.post("/register", async (req: Request, res: Response) => {
   try {
     // 1. Validate req.body (email, password, phone, name)
     const { email, password, phone, name } = registerSchema.parse(req.body);
-
+    
     // 2. Check if user already exists in database
     const existingUser = await prisma.user.findUnique({
       where: { email: email },

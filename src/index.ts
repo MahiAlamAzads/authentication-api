@@ -6,6 +6,7 @@ const port = 5010;
 const host = '0.0.0.0';
 
 app.use(morgan("dev"));
+app.use(express.json());
 
 app.use("/auth", appRouter);
 
